@@ -17,6 +17,8 @@ function toArticle(post: Post): Article {
     author: post.author,
     image: image?.url ?? "/images/grads-friends.jpg",
     imageAlt: image?.alt ?? "",
+    // The 800px "card" size keeps previews small; WhatsApp skips images over ~600 KB.
+    ogImage: image?.sizes?.card?.url ?? image?.url ?? undefined,
     excerpt: post.excerpt,
     content: post.content as Article["content"],
     featured: post.featured ?? false,

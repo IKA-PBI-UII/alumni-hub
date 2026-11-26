@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +15,36 @@ export async function generateStaticParams() {
   const slugs = (await getNews()).map((a) => ({ slug: a.slug }));
   // Cache Components needs at least one param at build time; this one just 404s.
   return slugs.length > 0 ? slugs : [{ slug: "__none" }];
+}
+
+export async function generateMetadata({ params }: PageProps<"/news/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getArticle(slug);
+  if (!article) return { title: "Article not found" };
+
+  const image = { url: article.ogImage ?? article.image, alt: article.imageAlt || article.title };
+  return {
+    title: article.title,
+    description: article.excerpt,
+    alternates: { canonical: `/news/${article.slug}` },
+    openGraph: {
+      type: "article",
+      siteName: "IKA PBI UII · Alumni Hub",
+      url: `/news/${article.slug}`,
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: article.date,
+      authors: [article.author],
+      section: article.category,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [image],
+    },
+  };
 }
 
 async function Article({ params }: { params: Promise<{ slug: string }> }) {

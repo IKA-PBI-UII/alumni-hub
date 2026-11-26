@@ -20,13 +20,31 @@ const montserrat = Montserrat({
   preload: false,
 });
 
+// Link previews need absolute URLs. Set NEXT_PUBLIC_SITE_URL once there's a custom domain.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
+const siteDescription =
+  "Mentoring, jobs, events and stories from IKA PBI UII, the alumni association of English Education, Universitas Islam Indonesia.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "IKA PBI UII · Alumni Hub",
     template: "%s · IKA PBI UII",
   },
-  description:
-    "Mentoring, jobs, events and stories from IKA PBI UII, the alumni association of English Education, Universitas Islam Indonesia.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "IKA PBI UII · Alumni Hub",
+    title: "IKA PBI UII · Alumni Hub",
+    description: siteDescription,
+    images: ["/images/grads-friends.jpg"],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

@@ -9,6 +9,8 @@ export type Article = {
   author: string;
   image: string;
   imageAlt: string;
+  /** Smaller rendition for link previews (WhatsApp, Facebook, X). Falls back to `image`. */
+  ogImage?: string;
   excerpt: string;
   /** Plain paragraphs (sample articles). */
   body?: string[];
